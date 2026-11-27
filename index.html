@@ -1,0 +1,973 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>English Grammar Guides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;500;700&display=swap">
+<style>
+/* Layout: one long page, nav pinned on top, each PDF deck rebuilt slide by slide in its own palette and type */
+:root {
+  --page: #E6E9F0;
+  --page-ink: #111827;
+  --nav-bg: #111827;
+  --nav-ink: #F3F4F6;
+  --nav-dim: #9CA3AF;
+  --nav-pill: #1F2937;
+  --gutter-max: 1120px;
+  --radius: 18px;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+* { box-sizing: border-box; }
+body {
+  background: var(--page);
+  color: var(--page-ink);
+  font-family: "DM Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, p { margin: 0; }
+
+/* sticky nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--nav-bg); }
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  background: var(--nav-bg);
+}
+.nav-in { max-width: var(--gutter-max); margin: 0 auto; display: flex; gap: 8px; padding-block: 12px; overflow-x: auto; scrollbar-width: none; }
+.nav-in::-webkit-scrollbar { display: none; }
+.nav a {
+  flex: 0 0 auto; color: var(--nav-ink); text-decoration: none; font-weight: 500; font-size: 14px;
+  background: var(--nav-pill); border-radius: 999px; padding: 9px 16px; white-space: nowrap;
+}
+.nav a:hover { background: #374151; }
+.nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.deck { max-width: var(--gutter-max); margin: 0 auto; padding-top: 28px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 64px; }
+
+/* deck palettes */
+.d1 {
+  --dark: #172554; --paper: #FAF8F5; --white: #FFFFFF; --ink: #172554; --text: #0F172A; --muted: #475569;
+  --blue: #1E3A8A; --red: #E11D48; --pink: #FF6F8F; --soft: #CBD5E1; --rowalt: #EFF3F9; --cardalt: #F9F8F4; --line: #CBD5E1;
+  --font: "DM Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+}
+.d2 {
+  --dark: #0F172A; --paper: #F8FAFC; --white: #FFFFFF; --ink: #0F172A; --text: #1E293B; --muted: #475569;
+  --teal: #0D9488; --orange: #D97706; --soft: #CBD5E1; --rowalt: #F1F5F9; --cardalt: #F8FAFC; --line: #CBD5E1;
+  --font: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+}
+.d3 {
+  --dark: #18181B; --paper: #FAFAF9; --white: #FFFFFF; --ink: #18181B; --text: #18181B; --muted: #52525B;
+  --orange: #EA580C; --green: #059669; --soft: #D4D4D8; --rowalt: #FAFAF9; --cardalt: #FAFAF9; --line: #D4D4D8;
+  --font: "Space Grotesk", "Noto Sans Sinhala", system-ui, sans-serif;
+}
+.deck { font-family: var(--font); }
+
+/* slide shell */
+.slide {
+  position: relative; border-radius: var(--radius);
+  padding: clamp(24px, 5vw, 60px);
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 300px;
+}
+@media (min-width: 900px) { .slide { min-height: calc(min(100vw - 32px, 1120px) * 9 / 16); } }
+.on-dark { background: var(--dark); color: #fff; }
+.on-paper { background: var(--paper); color: var(--ink); }
+.on-white { background: var(--white); color: var(--ink); }
+.slide.has-title { justify-content: flex-start; gap: 0; }
+.slide-h { font-size: clamp(22px, 3.4vw, 40px); font-weight: 700; line-height: 1.15; color: var(--ink); text-wrap: balance; }
+.stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; min-width: 0; }
+
+/* covers, dividers, closers */
+.eyebrow { font-size: clamp(12px, 1.5vw, 18px); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.big { font-size: clamp(32px, 6vw, 76px); font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { font-size: clamp(16px, 2.6vw, 34px); font-weight: 700; line-height: 1.3; }
+.bar { height: 6px; width: 90px; border-radius: 3px; }
+.cover { gap: clamp(10px, 1.6vw, 20px); align-items: flex-start; }
+.cover .bar { margin-top: 10px; }
+.divider-l { gap: clamp(8px, 1.4vw, 16px); align-items: flex-start; }
+.divider-l .bar { width: 72px; height: 6px; margin-bottom: 6px; }
+.divider-c { gap: clamp(8px, 1.4vw, 16px); align-items: center; text-align: center; }
+.divider-c .bar { width: 72px; margin-top: 10px; }
+.closer { gap: clamp(10px, 1.6vw, 18px); align-items: center; text-align: center; }
+.closer .bar { width: 72px; margin-bottom: 8px; }
+.thanks { font-size: clamp(13px, 1.6vw, 20px); font-weight: 400; }
+
+/* shared cards and layouts */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.card { background: var(--white); border-radius: 22px; padding: clamp(20px, 3vw, 36px); min-width: 0; }
+.card.alt { background: var(--cardalt); }
+.kicker { font-size: clamp(11px, 1.3vw, 15px); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 10px; }
+.name { font-size: clamp(20px, 2.5vw, 32px); font-weight: 700; color: var(--ink); line-height: 1.2; }
+.si-name { font-size: clamp(17px, 2.1vw, 27px); font-weight: 700; line-height: 1.35; margin-top: 4px; }
+.eg { font-size: clamp(16px, 1.9vw, 24px); font-weight: 700; color: var(--text); margin-top: 20px; line-height: 1.35; }
+.si-eg { font-size: clamp(15px, 1.8vw, 23px); color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.icon { width: 38px; height: 38px; display: block; margin-bottom: 14px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0; }
+.split > div { padding: 0 clamp(16px, 3vw, 40px); min-width: 0; }
+.split > div:first-child { padding-left: 0; }
+.split > div + div { border-left: 2px solid var(--line); }
+.stack-rows { display: flex; flex-direction: column; gap: 16px; }
+.row-card { background: var(--white); border-radius: 20px; padding: clamp(16px, 2.2vw, 26px) clamp(18px, 3vw, 44px); display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; }
+.row-card .name { font-size: clamp(18px, 2.3vw, 28px); }
+.row-card .si-name { margin-top: 2px; }
+.tablewrap { overflow-x: auto; border-radius: 18px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+thead th { text-align: left; font-weight: 700; padding: 18px 26px; font-size: clamp(14px, 1.6vw, 21px); color: #fff; white-space: nowrap; }
+tbody td { padding: 16px 26px; font-size: clamp(14px, 1.7vw, 22px); background: var(--white); border-bottom: 1px solid #E5E7EB; vertical-align: middle; }
+tbody tr:nth-child(even) td { background: var(--rowalt); }
+tbody tr:last-child td { border-bottom: 0; }
+td.k { font-weight: 700; }
+
+/* ----- deck 1: passive voice ----- */
+.d1 .on-dark .eyebrow { color: var(--pink); }
+.d1 .on-dark .sub { color: #CBD5E1; }
+.d1 .cover .bar, .d1 .closer .bar { background: var(--pink); }
+.d1 .closer h2 { font-size: clamp(28px, 4.8vw, 60px); font-weight: 700; line-height: 1.12; }
+.d1 .closer .rule { font-size: clamp(16px, 2.6vw, 33px); font-weight: 700; color: var(--pink); line-height: 1.4; text-wrap: balance; }
+.d1 .closer .thanks { color: #CBD5E1; }
+.d1 .divider-l .bar { background: var(--red); }
+.d1 .divider-l .eyebrow { color: var(--blue); }
+.d1 .divider-c .eyebrow { color: var(--red); }
+.d1 .divider-c .bar { background: var(--blue); }
+.d1 .sub.muted, .d1 .divider-l .sub, .d1 .divider-c .sub { color: #475569; }
+.d1 thead { background: var(--blue); }
+.d1 td.k { color: var(--blue); }
+.d1 td.mean { font-size: clamp(15px, 1.9vw, 24px); color: #1F2937; }
+.d1 .kicker { color: var(--red); }
+.d1 .si-name { color: var(--blue); }
+.d1 .formula { background: var(--blue); color: #fff; border-radius: 22px; padding: clamp(22px, 3.4vw, 44px); }
+.d1 .formula .kicker { color: #FB7A94; }
+.d1 .formula .f { font-size: clamp(22px, 3.2vw, 40px); font-weight: 700; line-height: 1.2; }
+.d1 .formula .si { font-size: clamp(16px, 2vw, 26px); color: #DBE4F5; margin-top: 10px; }
+.d1 .ex-label { font-size: clamp(11px, 1.3vw, 15px); font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.03em; }
+.d1 .ex-label span { text-transform: none; }
+.d1 .ex-en { font-size: clamp(19px, 2.5vw, 32px); font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 12px; }
+.d1 .ex-si { font-size: clamp(15px, 1.9vw, 24px); color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.d1 .pair-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.d1 .row-card .si-name { color: var(--blue); }
+.d1 .row-card .tense { font-size: clamp(22px, 3vw, 38px); font-weight: 700; color: var(--red); white-space: nowrap; }
+.d1 .row-card .check { width: 44px; height: 44px; color: var(--blue); flex: 0 0 auto; }
+.d1 .icon.i-blue { color: var(--blue); }
+.d1 .icon.i-red { color: var(--red); }
+.d1 .split .kicker { margin-bottom: 12px; }
+
+/* ----- deck 2: 12 tenses ----- */
+.d2 .on-dark .eyebrow { color: var(--orange); }
+.d2 .on-dark .sub { color: #CBD5E1; }
+.d2 .cover .bar { background: var(--teal); }
+.d2 .closer .bar { background: var(--orange); }
+.d2 .closer h2 { font-size: clamp(28px, 4.8vw, 60px); font-weight: 800; line-height: 1.12; }
+.d2 .closer .rule { font-size: clamp(18px, 2.8vw, 36px); font-weight: 700; color: var(--teal); }
+.d2 .closer .thanks { color: #94A3B8; }
+.d2 .divider-l .bar { background: var(--orange); }
+.d2 .divider-l .eyebrow { color: var(--teal); }
+.d2 .divider-c .eyebrow { color: var(--orange); }
+.d2 .divider-c .bar { background: var(--teal); }
+.d2 .divider-l .sub, .d2 .divider-c .sub { color: #475569; }
+.d2 .slide-h, .d2 .name, .d2 .big { font-weight: 800; }
+.d2 thead { background: var(--teal); }
+.d2 td.k { color: var(--teal); }
+.d2 td { font-size: clamp(13px, 1.55vw, 20px); }
+.d2 td .si { color: #334155; }
+.d2 .kicker.t { color: var(--teal); }
+.d2 .kicker.o { color: var(--orange); }
+.d2 .si-name.t { color: var(--teal); }
+.d2 .si-name.o { color: var(--orange); }
+.d2 .row-card { background: #F1F5F9; }
+.d2 .row-card .right { text-align: right; min-width: 0; }
+.d2 .row-card .right .eg { margin-top: 0; font-size: clamp(15px, 1.9vw, 24px); }
+.d2 .row-card .right .si-eg { margin-top: 2px; }
+.d2 .card.soft { background: #F1F5F9; }
+.d2 .card.plain { background: #F8FAFC; }
+.d2 .badge { width: 48px; height: 48px; border-radius: 50%; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 18px; margin-bottom: 18px; }
+.d2 .badge.t { background: var(--teal); }
+.d2 .badge.o { background: var(--orange); }
+.d2 .flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; }
+.d2 .flow .arrow { width: 32px; height: 32px; color: #94A3B8; }
+.d2 .split-sub .kicker { margin-bottom: 8px; }
+.d2 .two-top { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.d2 .icon.i-teal { color: var(--teal); }
+.d2 .icon.i-orange { color: var(--orange); }
+
+/* ----- deck 3: O/L Q09 ----- */
+.d3 .on-dark .eyebrow { color: var(--orange); }
+.d3 .on-dark .sub { color: #E4E4E7; font-size: clamp(15px, 2.3vw, 30px); }
+.d3 .cover .bar { background: var(--green); }
+.d3 .cover .big { font-size: clamp(30px, 5.4vw, 70px); }
+.d3 .closer .bar { background: var(--orange); }
+.d3 .closer h2 { font-size: clamp(26px, 4.4vw, 56px); font-weight: 700; line-height: 1.12; }
+.d3 .closer .rule { font-size: clamp(18px, 2.8vw, 36px); font-weight: 700; color: var(--green); }
+.d3 .closer .thanks { color: #A1A1AA; font-weight: 500; }
+.d3 .divider-l .bar { background: var(--orange); }
+.d3 .divider-l .eyebrow { color: var(--green); }
+.d3 .divider-c .eyebrow { color: var(--orange); }
+.d3 .divider-c .bar { background: var(--green); }
+.d3 .divider-l .sub, .d3 .divider-c .sub { color: #52525B; }
+.d3 .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.d3 .stat { text-align: center; padding: 8px 16px; min-width: 0; }
+.d3 .stat + .stat { border-left: 2px solid #E4E4E7; }
+.d3 .stat .n { font-size: clamp(52px, 8vw, 100px); font-weight: 700; line-height: 1; }
+.d3 .stat .l { font-size: clamp(16px, 2vw, 25px); font-weight: 700; margin-top: 14px; }
+.d3 .stat .s { font-size: clamp(13px, 1.5vw, 19px); color: var(--muted); margin-top: 6px; }
+.d3 .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+.d3 .rule-card { background: var(--white); border-radius: 18px; padding: clamp(16px, 2vw, 26px); min-width: 0; }
+.d3 .rule-card .kicker { margin-bottom: 8px; }
+.d3 .rule-card .pat { font-size: clamp(18px, 2.1vw, 27px); font-weight: 700; line-height: 1.25; }
+.d3 .rule-card .note { font-size: clamp(13px, 1.4vw, 18px); color: var(--muted); margin-top: 12px; line-height: 1.45; }
+.d3 .o { color: var(--orange); }
+.d3 .g { color: var(--green); }
+.d3 thead { background: var(--dark); }
+.d3 td { font-size: clamp(13px, 1.5vw, 19px); }
+.d3 td.k { font-size: clamp(14px, 1.6vw, 20px); }
+.d3 td b { font-weight: 700; }
+.d3 .wb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.d3 .wordbox { background: var(--white); border-radius: 22px; padding: clamp(18px, 2.6vw, 34px); }
+.d3 .wordbox .kicker { color: var(--orange); text-transform: none; letter-spacing: 0; }
+.d3 .wordbox ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: clamp(16px, 1.9vw, 24px); font-weight: 500; line-height: 1.35; }
+.d3 .wordbox u { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.d3 .why { background: var(--dark); color: #E4E4E7; border-radius: 22px; padding: clamp(18px, 2.6vw, 34px); }
+.d3 .why .kicker { color: var(--green); }
+.d3 .why p { font-size: clamp(14px, 1.65vw, 21px); line-height: 1.5; margin-top: 14px; }
+.d3 .why p b { color: #fff; font-weight: 700; }
+.d3 .split .kicker { margin-bottom: 18px; }
+.d3 .tl { display: flex; flex-direction: column; gap: 22px; font-size: clamp(14px, 1.7vw, 22px); line-height: 1.4; }
+.d3 .tl b { font-weight: 700; }
+.d3 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.d3 .pair-card { background: var(--cardalt); border-radius: 20px; padding: clamp(18px, 2.4vw, 30px); min-width: 0; }
+.d3 .pair-card .icon { width: 36px; height: 36px; }
+.d3 .pair-card .name { font-size: clamp(19px, 2.2vw, 28px); }
+.d3 .pair-card p { font-size: clamp(14px, 1.55vw, 20px); color: #3F3F46; line-height: 1.5; margin-top: 12px; }
+.d3 .combo { display: flex; flex-direction: column; gap: 16px; }
+.d3 .combo-row { background: var(--white); border-radius: 20px; padding: clamp(18px, 2.4vw, 30px) clamp(18px, 3vw, 40px); display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; }
+.d3 .combo-row .en { font-size: clamp(17px, 2.2vw, 28px); font-weight: 700; }
+.d3 .combo-row .si { font-size: clamp(15px, 1.8vw, 23px); color: var(--muted); }
+.d3 .steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: start; }
+.d3 .step { background: var(--cardalt); border-radius: 18px; padding: clamp(16px, 2vw, 26px); min-width: 0; }
+.d3 .step .num { width: 46px; height: 46px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 18px; }
+.d3 .step .name { font-size: clamp(16px, 1.9vw, 24px); }
+.d3 .step p { font-size: clamp(14px, 1.6vw, 20px); color: #3F3F46; margin-top: 8px; line-height: 1.45; }
+.d3 .chev { width: 22px; height: 22px; color: #A1A1AA; margin-top: 70px; }
+
+/* narrow screens */
+@media (max-width: 860px) {
+  .pair, .d1 .pair-ex, .d2 .two-top, .d3 .wb-grid { grid-template-columns: 1fr; }
+  .d1 .pair-ex { gap: 20px; }
+  .split { grid-template-columns: 1fr; gap: 24px; }
+  .split > div { padding: 0; }
+  .split > div + div { border-left: 0; border-top: 2px solid var(--line); padding-top: 24px; }
+  .d2 .flow { grid-template-columns: 1fr; }
+  .d2 .flow .arrow { transform: rotate(90deg); justify-self: center; }
+  .d3 .rules { grid-template-columns: 1fr 1fr; }
+  .d3 .three { grid-template-columns: 1fr; }
+  .d3 .steps { grid-template-columns: 1fr; }
+  .d3 .chev { transform: rotate(90deg); margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  table { min-width: 0; }
+  thead th { padding: 12px 10px; white-space: normal; font-size: 13px; }
+  tbody td { padding: 10px; font-size: 13px; }
+  .d1 td.mean { font-size: 14px; }
+  .d3 .stats { grid-template-columns: 1fr; gap: 8px; }
+  .d3 .stat + .stat { border-left: 0; border-top: 2px solid #E4E4E7; padding-top: 20px; margin-top: 8px; }
+  .d3 .rules { grid-template-columns: 1fr; }
+  .d2 .row-card .right { text-align: left; }
+  .slide { padding: 22px 18px; }
+}
+
+/* ================= MODERN LAYER =================
+   Layout concept: one continuous scroll, floating glass nav, large rounded panels,
+   gradient covers, soft bento cards. Content is untouched. */
+:root {
+  --page:#EDF0F8; --surface:#FFFFFF; --card:#F5F7FC; --card2:#EDF1FA; --hair:rgba(15,23,42,.09);
+  --t-ink:#0F172A; --t-text:#1E293B; --t-muted:#526077; --t-soft:#64748B; --glass:rgba(255,255,255,.74);
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 20px 50px -26px rgba(15,23,42,.28);
+  --glow:.35; --fill-d:#27272A; --fill-o:#EA580C; --fill-g:#059669; --fill-t:#0D9488;
+  --page-ink:var(--t-ink); --nav-bg:var(--page);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page:#0A0E17; --surface:#111827; --card:#182033; --card2:#1D2740; --hair:rgba(148,163,184,.17);
+  --t-ink:#F1F5F9; --t-text:#E2E8F0; --t-muted:#A7B2C6; --t-soft:#94A3B8; --glass:rgba(17,24,39,.74);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 22px 50px -26px rgba(0,0,0,.75);
+  --glow:.5; --fill-d:#3F3F46; color-scheme:dark;
+} 
+  :root:not([data-theme="light"]) .d1{--blue:#A5B4FC;--red:#FB7185}
+  :root:not([data-theme="light"]) .d2{--teal:#2DD4BF;--orange:#FBBF24}
+  :root:not([data-theme="light"]) .d3{--orange:#FB923C;--green:#34D399} }
+:root[data-theme="dark"] {
+  --page:#0A0E17; --surface:#111827; --card:#182033; --card2:#1D2740; --hair:rgba(148,163,184,.17);
+  --t-ink:#F1F5F9; --t-text:#E2E8F0; --t-muted:#A7B2C6; --t-soft:#94A3B8; --glass:rgba(17,24,39,.74);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 22px 50px -26px rgba(0,0,0,.75);
+  --glow:.5; --fill-d:#3F3F46; color-scheme:dark;
+}
+
+:root[data-theme="dark"] .d1{--blue:#A5B4FC;--red:#FB7185}
+:root[data-theme="dark"] .d2{--teal:#2DD4BF;--orange:#FBBF24}
+:root[data-theme="dark"] .d3{--orange:#FB923C;--green:#34D399}
+.d1 { --a1:#4F46E5; --a2:#E11D48; --blue:#4338CA; --red:#E11D48; --od-a:#FDA4AF; --od-b:#FDA4AF; }
+.d2 { --a1:#0D9488; --a2:#D97706; --teal:#0F766E; --orange:#B45309; --od-a:#FBBF24; --od-b:#5EEAD4; }
+.d3 { --a1:#059669; --a2:#EA580C; --green:#047857; --orange:#C2410C; --od-a:#FDBA74; --od-b:#6EE7B7; }
+.d1, .d2, .d3 {
+  --font:"Plus Jakarta Sans","Noto Sans Sinhala",system-ui,sans-serif;
+  --paper:var(--surface); --white:var(--card); --cardalt:var(--card); --rowalt:var(--card2);
+  --ink:var(--t-ink); --text:var(--t-text); --muted:var(--t-muted); --line:var(--hair);
+}
+body {
+  background-color:var(--page); color:var(--t-ink);
+  background-image:
+    radial-gradient(900px 420px at 12% -120px, rgba(99,102,241,calc(var(--glow) * .5)), transparent 70%),
+    radial-gradient(800px 380px at 92% -100px, rgba(20,184,166,calc(var(--glow) * .45)), transparent 70%);
+  background-repeat:no-repeat;
+}
+body::before { background:var(--page); }
+main { display:block; }
+
+/* floating nav */
+.nav { background:transparent; pointer-events:none; }
+.nav-in { pointer-events:auto; width:max-content; max-width:100%; margin:10px auto; padding:6px; gap:4px;
+  background:var(--glass); -webkit-backdrop-filter:blur(16px) saturate(170%); backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid var(--hair); border-radius:999px; box-shadow:var(--shadow); }
+.nav a { background:transparent; color:var(--t-muted); font-weight:600; padding:9px 18px; transition:background .2s, color .2s; }
+.nav a:hover { background:var(--card2); color:var(--t-ink); }
+.nav a.on { background:var(--t-ink); color:var(--surface); }
+.nav a:focus-visible { outline:2px solid var(--a1, #4F46E5); outline-offset:2px; }
+.deck { padding-top:24px; margin-bottom:72px; gap:18px; }
+
+/* panels */
+.slide { min-height:0; border-radius:30px; border:1px solid var(--hair); box-shadow:var(--shadow); padding:clamp(26px,5vw,64px); }
+@media (min-width:900px) {
+  .slide { min-height:0; }
+  .slide.cover { min-height:520px; }
+  .slide.closer { min-height:380px; }
+  .slide.divider-l, .slide.divider-c { min-height:320px; }
+}
+.on-paper, .on-white { background:var(--surface); }
+.stage { padding-top:30px; }
+.slide-h { font-weight:800; text-wrap:balance; }
+.big, .closer h2 { letter-spacing:-.025em; font-weight:800; }
+.bar { background:linear-gradient(90deg, var(--a1), var(--a2)) !important; border-radius:999px; width:84px; height:6px; }
+
+/* gradient covers and closers */
+.on-dark { border-color:rgba(255,255,255,.1); isolation:isolate; }
+.on-dark > * { position:relative; z-index:1; }
+.d1 .on-dark { background:radial-gradient(760px 420px at 88% -8%, rgba(244,63,94,.42), transparent 62%), radial-gradient(700px 440px at -4% 112%, rgba(99,102,241,.55), transparent 62%), #12123A; }
+.d2 .on-dark { background:radial-gradient(760px 420px at 88% -8%, rgba(245,158,11,.34), transparent 62%), radial-gradient(700px 440px at -4% 112%, rgba(20,184,166,.5), transparent 62%), #0A1822; }
+.d3 .on-dark { background:radial-gradient(760px 420px at 88% -8%, rgba(249,115,22,.36), transparent 62%), radial-gradient(700px 440px at -4% 112%, rgba(16,185,129,.46), transparent 62%), #101214; }
+.on-dark::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:44px 44px; -webkit-mask-image:radial-gradient(circle at 80% 20%, #000, transparent 70%); mask-image:radial-gradient(circle at 80% 20%, #000, transparent 70%); }
+.on-dark .eyebrow { color:var(--od-a) !important; display:inline-flex; align-self:flex-start; padding:7px 14px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); }
+.closer .eyebrow { align-self:center; }
+.on-dark .closer .rule, .closer .rule { color:var(--od-b) !important; }
+.d1 .closer .rule { color:var(--od-a) !important; }
+
+/* dividers */
+.divider-l, .divider-c { background:radial-gradient(520px 260px at 92% 8%, color-mix(in srgb, var(--a1) 18%, transparent), transparent 70%), var(--surface); }
+.divider-l .eyebrow, .divider-c .eyebrow { display:inline-flex; align-self:inherit; padding:6px 14px; border-radius:999px; width:max-content;
+  background:color-mix(in srgb, var(--a1) 11%, transparent); border:1px solid color-mix(in srgb, var(--a1) 22%, transparent); }
+.divider-c .eyebrow { align-self:center; }
+.divider-l .eyebrow { align-self:flex-start; }
+.d1 .divider-l .eyebrow, .d1 .divider-c .eyebrow { color:var(--blue); }
+.d1 .sub.muted, .d1 .divider-l .sub, .d1 .divider-c .sub, .d2 .divider-l .sub, .d2 .divider-c .sub,
+.d3 .divider-l .sub, .d3 .divider-c .sub { color:var(--t-muted); }
+
+/* cards */
+.card, .row-card, .rule-card, .pair-card, .combo-row, .step, .wordbox, .d3 .stat, .split > div {
+  background:var(--card); border:1px solid var(--hair); box-shadow:none; }
+.card, .row-card, .rule-card, .pair-card, .combo-row, .step { transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card:hover, .row-card:hover, .rule-card:hover, .pair-card:hover, .combo-row:hover, .step:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:color-mix(in srgb, var(--a1) 30%, var(--hair)); }
+@media (prefers-reduced-motion: reduce) { .card, .row-card, .rule-card, .pair-card, .combo-row, .step { transition:none; } .card:hover, .row-card:hover, .rule-card:hover, .pair-card:hover, .combo-row:hover, .step:hover { transform:none; } }
+.d2 .row-card, .d2 .card.soft, .d2 .card.plain { background:var(--card); }
+.split { gap:16px; }
+.split > div, .split > div:first-child { padding:clamp(20px,3vw,34px); border-radius:24px; }
+.split > div + div { border-left:1px solid var(--hair); }
+.d3 .stats { gap:16px; }
+.d3 .stat { border-radius:24px; padding:clamp(22px,3vw,36px) 16px; }
+.d3 .stat + .stat { border-left:1px solid var(--hair); }
+.d3 .why { background:#12151C; border:1px solid var(--hair); }
+.d3 .why p { color:#E4E4E7; }
+.d3 .pair-card p, .d3 .step p { color:var(--t-muted); }
+.d2 td .si { color:var(--t-muted); }
+.d3 .chev, .d2 .flow .arrow { color:var(--t-soft); }
+.d2 .badge.t { background:var(--fill-t); } .d2 .badge.o { background:var(--fill-o); }
+.d3 .step .num { color:#fff; }
+.d1 .formula { background:linear-gradient(135deg,#3730A3,#4F46E5 60%,#7C3AED); border-radius:24px; }
+.d1 .formula .kicker { color:#FDA4AF; }
+.d1 .check { color:var(--blue); }
+
+/* tables */
+.tablewrap { border:1px solid var(--hair); border-radius:22px; }
+.d1 thead, .d2 thead, .d3 thead { background:linear-gradient(90deg, var(--a1), color-mix(in srgb, var(--a1) 58%, #020617)); }
+tbody td { background:var(--card); border-bottom:1px solid var(--hair); transition:background .2s; }
+tbody tr:nth-child(even) td { background:var(--card2); }
+tbody tr:hover td { background:color-mix(in srgb, var(--a1) 10%, var(--card)); }
+.d1 td.mean { color:var(--t-text); }
+
+@media (max-width:560px) {
+  .slide { border-radius:24px; padding:26px 18px; }
+  .slide.cover { min-height:400px; }
+  .nav a { padding:8px 14px; font-size:13px; }
+  .d3 .stat + .stat { border-left:1px solid var(--hair); border-top:1px solid var(--hair); margin-top:0; padding-top:clamp(22px,3vw,36px); }
+}
+</style>
+
+<nav class="nav" aria-label="Guides">
+  <div class="nav-in">
+    <a href="#passive">8 Passive Voice Tenses</a>
+    <a href="#tenses12">The 12 English Tenses</a>
+    <a href="#ol-q09">O/L Question 09</a>
+  </div>
+</nav>
+
+<!-- ============ DECK 1 : 8 PASSIVE VOICE TENSES ============ -->
+<main>
+<section class="deck d1" id="passive" aria-label="8 Passive Voice Tenses">
+
+  <div class="slide on-dark cover">
+    <div class="eyebrow">English Grammar • කර්ම කාරක වාක්‍ය රටා</div>
+    <h1 class="big">8 Passive Voice Tenses</h1>
+    <p class="sub">කර්ම කාරක කාල 8, ව්‍යුහය සහ සිංහල අර්ථයන්</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Passive Voice Matrix (කර්ම කාරක සාරාංශය)</h2>
+    <div class="stage">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Tense</th><th>Passive Formula</th><th>Sinhala Meaning (සිංහල අර්ථය)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Simple Present</td><td>am / is / are + V3</td><td class="mean">කරනු ලැබේ</td></tr>
+            <tr><td class="k">Present Continuous</td><td>am / is / are + being + V3</td><td class="mean">කරමින් පවතී</td></tr>
+            <tr><td class="k">Present Perfect</td><td>has / have + been + V3</td><td class="mean">කරනු ලැබ ඇත</td></tr>
+            <tr><td class="k">Simple Past</td><td>was / were + V3</td><td class="mean">කරනු ලැබීය</td></tr>
+            <tr><td class="k">Past Continuous</td><td>was / were + being + V3</td><td class="mean">කරමින් තිබුණි</td></tr>
+            <tr><td class="k">Past Perfect</td><td>had + been + V3</td><td class="mean">කරනු ලැබ තිබුණි</td></tr>
+            <tr><td class="k">Simple Future</td><td>will + be + V3</td><td class="mean">කරනු ලැබේවි</td></tr>
+            <tr><td class="k">Future Perfect</td><td>will + have + been + V3</td><td class="mean">කරනු ලැබ තිබේවි</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white divider-l">
+    <div class="bar"></div>
+    <div class="eyebrow">Group 01 • පළමු කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Present Passive Tenses</h2>
+    <p class="sub">වර්තමාන කර්ම කාරක (කාල 3)</p>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Simple Present &amp; Present Continuous</h2>
+    <div class="stage">
+      <div class="pair">
+        <div class="card">
+          <div class="kicker">01 • AM / IS / ARE + V3</div>
+          <h3 class="name">Simple Present Passive</h3>
+          <p class="si-name">සරල වර්තමාන කර්ම කාරකය</p>
+          <p class="eg">"A letter is written by him."</p>
+          <p class="si-eg">ඔහු විසින් ලිපියක් ලියනු ලැබේ.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">02 • AM / IS / ARE + BEING + V3</div>
+          <h3 class="name">Present Continuous Passive</h3>
+          <p class="si-name">වර්තමාන ප්‍රවර්තන කර්ම කාරකය</p>
+          <p class="eg">"The room is being cleaned."</p>
+          <p class="si-eg">කාමරය පිරිසිදු කරමින් පවතී.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white has-title">
+    <h2 class="slide-h">03. Present Perfect Passive</h2>
+    <div class="stage">
+      <div class="pair-ex">
+        <div class="formula">
+          <div class="kicker">Formula • ව්‍යුහය</div>
+          <div class="f">has / have + been + V3</div>
+          <div class="si">පූර්ණ වර්තමාන කර්ම කාරකය</div>
+        </div>
+        <div>
+          <div class="ex-label">Example <span>• උදාහරණය</span></div>
+          <p class="ex-en">"The homework has been finished by her."</p>
+          <p class="ex-si">ඇය විසින් ගෙදර වැඩ අවසන් කරනු ලැබ ඇත.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper divider-c">
+    <div class="eyebrow">Group 02 • දෙවන කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Past Passive Tenses</h2>
+    <p class="sub">අතීත කර්ම කාරක (කාල 3)</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Simple Past &amp; Past Continuous</h2>
+    <div class="stage">
+      <div class="pair">
+        <div class="card alt">
+          <svg class="icon i-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <div class="kicker">04 • WAS / WERE + V3</div>
+          <h3 class="name">Simple Past Passive</h3>
+          <p class="si-name">සරල අතීත කර්ම කාරකය</p>
+          <p class="eg">"The window was broken by him."</p>
+          <p class="si-eg">ඔහු විසින් ජනේලය කඩනු ලැබීය.</p>
+        </div>
+        <div class="card alt">
+          <svg class="icon i-red" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3.6" r="1.9"/><circle cx="18" cy="6" r="1.7"/><circle cx="20.4" cy="12" r="1.5"/><circle cx="18" cy="18" r="1.4"/><circle cx="12" cy="20.4" r="1.3"/><circle cx="6" cy="18" r="1.2"/><circle cx="3.6" cy="12" r="1.2"/><circle cx="6" cy="6" r="1.1"/></svg>
+          <div class="kicker">05 • WAS / WERE + BEING + V3</div>
+          <h3 class="name">Past Continuous Passive</h3>
+          <p class="si-name">අතීත ප්‍රවර්තන කර්ම කාරකය</p>
+          <p class="eg">"Dinner was being cooked."</p>
+          <p class="si-eg">රාත්‍රී ආහාරය පිසමින් තිබුණි.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">06. Past Perfect Passive</h2>
+    <div class="stage">
+      <div class="stack-rows">
+        <div class="row-card">
+          <div>
+            <h3 class="name">Structure &amp; Tense Name</h3>
+            <p class="si-name">පූර්ණ අතීත කර්ම කාරකය</p>
+          </div>
+          <div class="tense">had + been + V3</div>
+        </div>
+        <div class="row-card">
+          <div>
+            <p class="eg" style="margin-top:0">"My bicycle had been stolen."</p>
+            <p class="si-eg">මගේ බයිසිකලය සොරකම් කරනු ලැබ තිබුණි.</p>
+          </div>
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l5 5L16 7"/><path d="M10 17l1.5 1.5L22 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white has-title">
+    <h2 class="slide-h">Future Passive Tenses (අනාගත කර්ම කාරක)</h2>
+    <div class="stage">
+      <div class="split">
+        <div>
+          <div class="kicker">07 • WILL + BE + V3</div>
+          <h3 class="name">Simple Future Passive</h3>
+          <p class="si-name">සරල අනාගත කර්ම කාරකය</p>
+          <p class="eg">"Trees will be planted tomorrow."</p>
+          <p class="si-eg">හෙට ගස් සිටුවනු ලැබේවි.</p>
+        </div>
+        <div>
+          <div class="kicker">08 • WILL + HAVE + BEEN + V3</div>
+          <h3 class="name">Future Perfect Passive</h3>
+          <p class="si-name">පූර්ණ අනාගත කර්ම කාරකය</p>
+          <p class="eg">"The project will have been completed."</p>
+          <p class="si-eg">ව්‍යාපෘතිය අවසන් කරනු ලැබ තිබේවි.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-dark closer">
+    <div class="bar"></div>
+    <h2>Key Rule: Always Use V3!</h2>
+    <p class="rule">සැමවිටම ක්‍රියා පදයේ තෙවන ස්වරූපය (Past Participle) භාවිතා කරන්න</p>
+    <p class="thanks">Thank you • ස්තූතියි</p>
+  </div>
+
+</section>
+
+<!-- ============ DECK 2 : THE 12 ENGLISH TENSES ============ -->
+<section class="deck d2" id="tenses12" aria-label="The 12 English Tenses">
+
+  <div class="slide on-dark cover">
+    <div class="eyebrow">English Grammar Guide • ඉංග්‍රීසි ව්‍යාකරණ</div>
+    <h1 class="big">The 12 English Tenses</h1>
+    <p class="sub">ඉංග්‍රීසි කාල 12 සහ සිංහල අර්ථයන්</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Overview of the 12 Tenses (කාල 12 සාරාංශය)</h2>
+    <div class="stage">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Present (වර්තමාන)</th><th>Past (අතීත)</th><th>Future (අනාගත)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Simple</td><td>I write <span class="si">(මම ලියමි)</span></td><td>I wrote <span class="si">(මම ලීවෙමි)</span></td><td>I will write <span class="si">(මම ලියන්නෙමි)</span></td></tr>
+            <tr><td class="k">Continuous</td><td>I am writing <span class="si">(ලියමින් සිටිමි)</span></td><td>I was writing <span class="si">(ලියමින් සිටියෙමි)</span></td><td>I will be writing <span class="si">(ලියමින් සිටින්නෙමි)</span></td></tr>
+            <tr><td class="k">Perfect</td><td>I have written <span class="si">(ලියා ඇත)</span></td><td>I had written <span class="si">(ලියා තිබුණි)</span></td><td>I will have written <span class="si">(ලියා තිබෙනු ඇත)</span></td></tr>
+            <tr><td class="k">Perfect Cont.</td><td>Have been writing <span class="si">(ලියමින් සිට ඇත)</span></td><td>Had been writing <span class="si">(ලියමින් සිට තිබුණි)</span></td><td>Will have been writing <span class="si">(ලියමින් සිටිනු ඇත)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white divider-l">
+    <div class="bar"></div>
+    <div class="eyebrow">Part 01 • පළමු කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Present Tenses</h2>
+    <p class="sub">වර්තමාන කාල (කාල 4)</p>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Present Simple &amp; Continuous</h2>
+    <div class="stage">
+      <div class="pair">
+        <div class="card">
+          <div class="kicker t">01 • Habits &amp; Facts</div>
+          <h3 class="name">Present Simple</h3>
+          <p class="si-name o">සරල වර්තමාන කාලය</p>
+          <p class="eg">"She drinks tea daily."</p>
+          <p class="si-eg">ඇය දිනපතා තේ බොයි.</p>
+        </div>
+        <div class="card">
+          <div class="kicker t">02 • Ongoing Actions</div>
+          <h3 class="name">Present Continuous</h3>
+          <p class="si-name o">වර්තමාන ප්‍රවර්තන කාලය</p>
+          <p class="eg">"She is drinking tea now."</p>
+          <p class="si-eg">ඇය දැන් තේ බොමින් සිටී.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Present Perfect &amp; Perfect Continuous</h2>
+    <div class="stage">
+      <div class="stack-rows">
+        <div class="row-card">
+          <div>
+            <h3 class="name">03. Present Perfect</h3>
+            <p class="si-name t">පූර්ණ වර්තමාන කාලය</p>
+          </div>
+          <div class="right">
+            <p class="eg">"I have finished my work."</p>
+            <p class="si-eg">මම මගේ වැඩ අවසන් කර ඇත.</p>
+          </div>
+        </div>
+        <div class="row-card">
+          <div>
+            <h3 class="name">04. Present Perfect Continuous</h3>
+            <p class="si-name o">පූර්ණ වර්තමාන ප්‍රවර්තන කාලය</p>
+          </div>
+          <div class="right">
+            <p class="eg">"I have been working since morning."</p>
+            <p class="si-eg">මම උදේ සිට වැඩ කරමින් සිට ඇත.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper divider-c">
+    <div class="eyebrow">Part 02 • දෙවන කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Past Tenses</h2>
+    <p class="sub">අතීත කාල (කාල 4)</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Past Simple &amp; Continuous</h2>
+    <div class="stage">
+      <div class="pair">
+        <div class="card alt">
+          <svg class="icon i-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <h3 class="name">05. Past Simple</h3>
+          <p class="si-name t">සරල අතීත කාලය</p>
+          <p class="eg">"He played cricket yesterday."</p>
+          <p class="si-eg">ඔහු ඊයේ ක්‍රිකට් ක්‍රීඩා කළේය.</p>
+        </div>
+        <div class="card alt">
+          <svg class="icon i-orange" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3.6" r="1.9"/><circle cx="18" cy="6" r="1.7"/><circle cx="20.4" cy="12" r="1.5"/><circle cx="18" cy="18" r="1.4"/><circle cx="12" cy="20.4" r="1.3"/><circle cx="6" cy="18" r="1.2"/><circle cx="3.6" cy="12" r="1.2"/><circle cx="6" cy="6" r="1.1"/></svg>
+          <h3 class="name">06. Past Continuous</h3>
+          <p class="si-name o">අතීත ප්‍රවර්තන කාලය</p>
+          <p class="eg">"He was playing cricket at 5 PM."</p>
+          <p class="si-eg">ඔහු සවස 5ට ක්‍රිකට් ක්‍රීඩා කරමින් සිටියේය.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Past Perfect &amp; Perfect Continuous</h2>
+    <div class="stage">
+      <div class="split">
+        <div>
+          <div class="kicker t">Tense 07</div>
+          <h3 class="name">Past Perfect</h3>
+          <p class="si-name t">පූර්ණ අතීත කාලය</p>
+          <p class="eg">"The train had left before I arrived."</p>
+          <p class="si-eg">මම පැමිණීමට පෙර දුම්රිය පිටත්ව ගොස් තිබුණි.</p>
+        </div>
+        <div>
+          <div class="kicker o">Tense 08</div>
+          <h3 class="name">Past Perfect Continuous</h3>
+          <p class="si-name o">පූර්ණ අතීත ප්‍රවර්තන කාලය</p>
+          <p class="eg">"They had been waiting for two hours."</p>
+          <p class="si-eg">ඔවුන් පැය දෙකක් තිස්සේ බලා සිටිමින් තිබුණි.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white divider-l">
+    <div class="bar"></div>
+    <div class="eyebrow" style="color:var(--orange)">Part 03 • තෙවන කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Future Tenses</h2>
+    <p class="sub">අනාගත කාල (කාල 4)</p>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Future Simple &amp; Continuous</h2>
+    <div class="stage">
+      <div class="flow">
+        <div class="card">
+          <div class="badge t">09</div>
+          <h3 class="name">Future Simple</h3>
+          <p class="si-name t">සරල අනාගත කාලය</p>
+          <p class="eg">"We will visit Kandy tomorrow."</p>
+          <p class="si-eg">අපි හෙට මහනුවර යන්නෙමු.</p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div class="card">
+          <div class="badge o">10</div>
+          <h3 class="name">Future Continuous</h3>
+          <p class="si-name o">අනාගත ප්‍රවර්තන කාලය</p>
+          <p class="eg">"We will be traveling at 8 AM."</p>
+          <p class="si-eg">අපි උදේ 8ට ගමන් කරමින් සිටින්නෙමු.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Future Perfect &amp; Perfect Continuous</h2>
+    <div class="stage">
+      <div class="two-top">
+        <div class="card soft">
+          <svg class="icon i-teal" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 class="name">11. Future Perfect</h3>
+          <p class="si-name t">පූර්ණ අනාගත කාලය</p>
+          <p class="eg">"She will have graduated by June."</p>
+          <p class="si-eg">ජූනි වන විට ඇය උපාධිය ලබා තිබෙනු ඇත.</p>
+        </div>
+        <div class="card soft">
+          <svg class="icon i-orange" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v2h-1.2v3.2c0 1.2-.5 2.3-1.4 3.1L14 12l2.4 1.7c.9.8 1.4 1.9 1.4 3.1V20H19v2H5v-2h1.2v-3.2c0-1.2.5-2.3 1.4-3.1L10 12 7.6 10.3c-.9-.8-1.4-1.9-1.4-3.1V4H5V2zm3.2 2v3.2c0 .6.2 1.1.7 1.5L12 11l3.1-2.3c.5-.4.7-.9.7-1.5V4H8.2z"/></svg>
+          <h3 class="name">12. Future Perfect Continuous</h3>
+          <p class="si-name o">පූර්ණ අනාගත ප්‍රවර්තන කාලය</p>
+          <p class="eg">"By 2027, I will have been teaching for 10 years."</p>
+          <p class="si-eg">2027 වන විට මම වසර 10ක් උගන්වමින් සිටිනු ඇත.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-dark closer">
+    <div class="bar"></div>
+    <h2>Practice Makes Perfect!</h2>
+    <p class="rule">පුහුණුව තුළින් සාර්ථකත්වය ළඟා වේ!</p>
+    <p class="thanks">Thank you • ස්තූතියි</p>
+  </div>
+
+</section>
+
+<!-- ============ DECK 3 : GCE O/L TEST 09 ============ -->
+<section class="deck d3" id="ol-q09" aria-label="GCE O/L English Paper I, Test 09 Guide">
+
+  <div class="slide on-dark cover">
+    <div class="eyebrow">GCE O/L English Paper I • Test 09 Guide</div>
+    <h1 class="big">Mastering Question 09: Prepositions &amp; Word Classes</h1>
+    <p class="sub">සාමාන්‍ය පෙළ 09 වන ප්‍රශ්නය සම්පූර්ණ විසඳුම් මාර්ගෝපදේශය</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Test 09 Exam Blueprint (ප්‍රශ්න ව්‍යුහය)</h2>
+    <div class="stage">
+      <div class="stats">
+        <div class="stat"><div class="n o">05</div><div class="l">Total Marks (ලකුණු)</div><div class="s">1 mark per blank</div></div>
+        <div class="stat"><div class="n g">02</div><div class="l">Question Formats</div><div class="s">වචන පන්ති හෝ නිපාත පද</div></div>
+        <div class="stat"><div class="n" style="color:var(--ink)">07</div><div class="l">Box Options</div><div class="s">5 answers + 2 distractors</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white divider-l">
+    <div class="bar"></div>
+    <div class="eyebrow">Part 01 • පළමු කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Word Classes &amp; Suffixes</h2>
+    <p class="sub">වචන පන්ති හඳුනාගැනීම (Nouns, Verbs, Adjectives, Adverbs)</p>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">4 Golden Clues Before the Blank (හිස්තැනට පෙර ඉඟි)</h2>
+    <div class="stage">
+      <div class="rules">
+        <div class="rule-card"><div class="kicker o">Rule 01 • Noun</div><div class="pat">a / an / the / my</div><p class="note">Articles always precede nouns.</p></div>
+        <div class="rule-card"><div class="kicker g">Rule 02 • Adjective</div><div class="pat">very / is / [Noun]</div><p class="note">Adjectives describe following nouns.</p></div>
+        <div class="rule-card"><div class="kicker o">Rule 03 • Verb</div><div class="pat">to / will / can / must</div><p class="note">Modals take base verbs.</p></div>
+        <div class="rule-card"><div class="kicker g">Rule 04 • Adverb</div><div class="pat">Verb + [Blank]</div><p class="note">Adverbs modify action verbs.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Suffix Decoder (වචන අගට එන කොටස්)</h2>
+    <div class="stage">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Word Class</th><th>Common Endings (Suffixes)</th><th>O/L Exam Examples</th></tr></thead>
+          <tbody>
+            <tr><td class="k o">Noun (නාම පද)</td><td>-tion, -ment, -ness, -ity, -er/-or</td><td>educa<b>tion</b>, develop<b>ment</b>, happi<b>ness</b></td></tr>
+            <tr><td class="k g">Adjective (නාම විශේෂණ)</td><td>-ful, -less, -ous, -able, -ic, -al</td><td>care<b>ful</b>, danger<b>ous</b>, valu<b>able</b></td></tr>
+            <tr><td class="k o">Verb (ක්‍රියා පද)</td><td>-ize, -ate, -en, -ify, -ed / -ing</td><td>educ<b>ate</b>, beaut<b>ify</b>, strength<b>en</b></td></tr>
+            <tr><td class="k g">Adverb (ක්‍රියා විශේෂණ)</td><td>-ly, -fully, -ally</td><td>quick<b>ly</b>, care<b>fully</b>, natur<b>ally</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Solved Word Class Practice (විසඳූ අභ්‍යාස)</h2>
+    <div class="stage">
+      <div class="wb-grid">
+        <div class="wordbox">
+          <div class="kicker">Word Box • [ develop / development / developed ]</div>
+          <ol>
+            <li>1. We must <u>develop</u> our skills.</li>
+            <li>2. Rapid <u>development</u> helps the country.</li>
+            <li>3. Japan is a <u>developed</u> nation.</li>
+          </ol>
+        </div>
+        <div class="why">
+          <div class="kicker">Why? • හේතුව (සිංහල පැහැදිලි කිරීම)</div>
+          <p><b>1. must + Verb:</b> උපකාරක ක්‍රියාවකට පසු මූල ක්‍රියා පදය යෙදේ.</p>
+          <p><b>2. Rapid + Noun:</b> නාම විශේෂණයකට පසු නාම පදය යෙදේ.</p>
+          <p><b>3. a + Adj + Noun:</b> ’nation’ යන නාම පදය විස්තර කරයි.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white divider-c">
+    <div class="eyebrow">Part 02 • දෙවන කොටස</div>
+    <h2 class="big" style="color:var(--ink)">Mastering Prepositions</h2>
+    <p class="sub">නිපාත පද නිවැරදිව යෙදීම (Time, Place &amp; Fixed Pairs)</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">IN • ON • AT Pyramid (කාලය සහ ස්ථානය)</h2>
+    <div class="stage">
+      <div class="split">
+        <div>
+          <div class="kicker o">Time • කාලය දැක්වීම</div>
+          <div class="tl">
+            <div><b>IN (මාස/අවුරුදු):</b> in May, in 2026, in the morning</div>
+            <div><b>ON (දින/දිනයන්):</b> on Monday, on 15th June</div>
+            <div><b>AT (නිශ්චිත වේලාව):</b> at 7.30 a.m., at night, at noon</div>
+          </div>
+        </div>
+        <div>
+          <div class="kicker g">Place • ස්ථානය දැක්වීම</div>
+          <div class="tl">
+            <div><b>IN (රටවල්/ඇතුළත):</b> in Sri Lanka, in the box</div>
+            <div><b>ON (මතුපිට/පාරවල්):</b> on the table, on Galle Road</div>
+            <div><b>AT (නිශ්චිත ස්ථාන):</b> at the bus stop, at school</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white has-title">
+    <h2 class="slide-h">High-Frequency O/L Pairs (නිතර වරදින යුගල)</h2>
+    <div class="stage">
+      <div class="three">
+        <div class="pair-card">
+          <svg class="icon o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+          <h3 class="name">Between vs. Among</h3>
+          <p>දෙදෙනෙකු අතර (Between) • බොහෝ දෙනෙකු අතර (Among)</p>
+        </div>
+        <div class="pair-card">
+          <svg class="icon g" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v2h-1.2v3.2c0 1.2-.5 2.3-1.4 3.1L14 12l2.4 1.7c.9.8 1.4 1.9 1.4 3.1V20H19v2H5v-2h1.2v-3.2c0-1.2.5-2.3 1.4-3.1L10 12 7.6 10.3c-.9-.8-1.4-1.9-1.4-3.1V4H5V2zm3.2 2v3.2c0 .6.2 1.1.7 1.5L12 11l3.1-2.3c.5-.4.7-.9.7-1.5V4H8.2z"/></svg>
+          <h3 class="name">Since vs. For</h3>
+          <p>ආරම්භක වේලාවක් සිට (Since 2020) • කාල සීමාවක් පුරා (For 5 years)</p>
+        </div>
+        <div class="pair-card">
+          <svg class="icon o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h10M9 8l4 4-4 4"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+          <h3 class="name">By vs. With</h3>
+          <p>කර්තෘ හෝ වාහනය (By bus / By him) • උපකරණය (With a knife)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-paper has-title">
+    <h2 class="slide-h">Fixed Preposition Combinations (ස්ථිර නිපාත යෙදුම්)</h2>
+    <div class="stage">
+      <div class="combo">
+        <div class="combo-row"><div class="en">interested <span class="o">in</span> • good <span class="o">at</span> • proud <span class="o">of</span></div><div class="si">උනන්දුයි • දක්ෂයි • ආඩම්බරයි</div></div>
+        <div class="combo-row"><div class="en">afraid <span class="g">of</span> • famous <span class="g">for</span> • listen <span class="g">to</span></div><div class="si">බයයි • ප්‍රසිද්ධයි • සවන් දෙන්න</div></div>
+        <div class="combo-row"><div class="en">depend <span class="o">on</span> • suffer <span class="o">from</span> • fond <span class="o">of</span></div><div class="si">රඳා පවතිනවා • පීඩා විඳිනවා • කැමතියි</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-white has-title">
+    <h2 class="slide-h">4-Step Exam Solving Strategy (විභාග උපායමාර්ගය)</h2>
+    <div class="stage">
+      <div class="steps">
+        <div class="step"><div class="num" style="background:var(--fill-d)">1</div><h3 class="name">Read Full Text</h3><p>සම්පූර්ණ ඡේදය කියවා තේරුම් ගන්න.</p></div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <div class="step"><div class="num" style="background:var(--fill-o)">2</div><h3 class="name">Check Neighbors</h3><p>හිස්තැනට දෙපස ඇති වචන පරීක්ෂා කරන්න.</p></div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <div class="step"><div class="num" style="background:var(--fill-g)">3</div><h3 class="name">Cross Out Used</h3><p>භාවිතා කළ වචන කොටුවෙන් කපා හරින්න.</p></div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <div class="step"><div class="num" style="background:var(--fill-d)">4</div><h3 class="name">Check Spelling</h3><p>කොටුවේ ඇති අකුරු නිවැරදිව පිටපත් කරන්න.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide on-dark closer">
+    <div class="bar"></div>
+    <h2>Score Full 5/5 Marks in Test 09!</h2>
+    <p class="rule">ඔබේ සාමාන්‍ය පෙළ විභාගයට සුභ පැතුම්!</p>
+    <p class="thanks">Best of Luck • ජය වේවා!</p>
+  </div>
+
+</section>
+</main>
+
+<script>
+(function () {
+  var links = document.querySelectorAll('.nav a');
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('on'); });
+        var a = map[e.target.id]; if (a) a.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('.deck').forEach(function (d) { io.observe(d); });
+})();
+</script>
+
+</body></html>
